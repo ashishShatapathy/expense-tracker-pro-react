@@ -1,16 +1,37 @@
-# React + Vite
+## Project — Expense Tracker Pro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Repo:** https://github.com/ashishShatapathy/expense-tracker-pro-react  
+**Tech:** React, Vite, Recharts, SheetJS (xlsx), jsPDF + autotable, Framer Motion, UUID
 
-Currently, two official plugins are available:
+### Overview
+Expense Tracker Pro is a single-page application for managing personal expenses. It supports adding, editing and deleting expenses, visualizes spending with category-wise summaries and monthly graphs, and provides export options for Excel and PDF. The app includes a dark/light theme and smooth UI animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Key Features
+- Add / Edit / Delete expenses with notes and categories  
+- Category-wise analytics dashboard (total per category)  
+- Monthly expense graph (Recharts) showing spend trend by month  
+- Filter by date-range (from / to) to analyze specific periods  
+- Export filtered dataset to Excel (`.xlsx`) using SheetJS  
+- Export filtered dataset to PDF using `jsPDF` + `jspdf-autotable`  
+- Dark / Light theme toggle with saved preference  
+- Smooth UI animations with Framer Motion
 
-## React Compiler
+### Notable Implementation Points
+- Frontend-only React app scaffolded with Vite for fast dev server + HMR.  
+- Uses `uuid` to generate unique IDs for client-side data.  
+- Client-side export uses `XLSX.utils.aoa_to_sheet` for Excel and `doc.autoTable` for PDF.  
+- Theme persistence via `localStorage`.  
+- Designed with responsive layout and clean card UI for quick resume demo.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Run locally
+```bash
+# Clone
+git clone https://github.com/ashishShatapathy/expense-tracker-pro-react.git
+cd expense-tracker-pro-react
 
-## Expanding the ESLint configuration
+# Install
+npm install
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Run
+npm run dev
+# open http://localhost:5173
